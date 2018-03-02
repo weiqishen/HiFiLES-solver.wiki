@@ -6,6 +6,6 @@ The core functionality of solving the Navier-Stokes, Euler, and Advection-Diffus
 - Shock capturing: implemented in quadrilateral and hexahedral elements for CPU using concentration method
 - Global and local time-stepping: has been implemented in 2D elements and 3D hexahedral elements for CPU
 - RANS-based turbulence models: implemented in 2D elements, for CPUs
-- LES filters for similarity SGS: implemented for all elements except prism
-- Roe Riemann solver: implemented for 2D elements only
-- Numerical probes: for quadrilateral elements only
+- LES filters for similarity SGS model: implemented for all elements except prism
+- Roe Riemann solver: has been implemented for 2D elements only
+- Numerical probes: has been implemented for quadrilateral elements only

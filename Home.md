@@ -1,0 +1,1 @@
+This is an modified edition of HiFiLES (see https://github.com/HiFiLES/HiFiLES-solver/) with some additional features and necessary bug fix. The final purpose of this repository is to enable HiFiLES to handle supersonic simulations on mixed element unstructured mesh. Some new features include numerical probes are implemented for most elements as well.

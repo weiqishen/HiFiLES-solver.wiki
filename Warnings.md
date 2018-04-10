@@ -8,4 +8,3 @@ The core functionality of solving the Navier-Stokes, Euler, and Advection-Diffus
 - RANS-based turbulence models: implemented in 2D elements, for CPUs
 - LES filters for similarity SGS model: implemented for all elements except prism
 - Roe Riemann solver: has been implemented for 2D elements only
-- Numerical probes: has been implemented for quadrilateral elements only

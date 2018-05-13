@@ -175,9 +175,13 @@ The general format of the parameter in the file is:
 
 ==== Tris ====
 
-- upts_type_tri      0
+- upts_type_tri
+  - 0 | internal points (good quadrature points)
+  - 1 | alpha optimized
 
-- fpts_type_tri      0
+- fpts_type_tri
+  - 0 | internal points (good quadrature points)
+  - 1 | alpha optimized
 
 - vcjh_scheme_tri
   - 0 | use value of 'c' specified by user
@@ -188,35 +192,89 @@ The general format of the parameter in the file is:
 
 - c_tri: c for vcjh scheme
 
+- sparse_tri
+  - 0 | Dense BLAS [default]
+  - 1 | Sparse BLAS
+
 === Quads ====
 
 - upts_type_quad
+  - 0 | Gauss
+  - 1 | Gauss Lobatto
+
 - vcjh_scheme_quad
-- eta_quad
+  - 0 | use value of 'c' specified by user
+  - 1 | 'DG'-like scheme (c = 0)
+  - 2 | 'SD'-like scheme
+  - 3 | Huyhn scheme
+  - 4 | c+ scheme
+
+- eta_quad: c for vcjh scheme
+
 - sparse_quad
+  - 0 | Dense BLAS [default]
+  - 1 | Sparse BLAS
 
 ==== Hexs ====
 
 - upts_type_hexa
+  - 0 | Gauss
+  - 1 | Gauss Lobatto
+
 - vcjh_scheme_hexa
-- eta_hexa
+  - 0 | use value of 'c' specified by user
+  - 1 | 'DG'-like scheme (c = 0)
+  - 2 | 'SD'-like scheme
+  - 3 | Huyhn scheme
+  - 4 | c+ scheme
+
+- eta_hexa: c for vcjh scheme
+
 - sparse_hexa
+  - 0 | Dense BLAS [default]
+  - 1 | Sparse BLAS
 
 ==== Tets ====
 
 - upts_type_tet
-- fpts_type_tet
+  - 0 | internal points (good quadrature points)
+  - 1 | alpha optimized
+
 - vcjh_scheme_tet
-- eta_tet
+  - 0 | use value of 'c' specified by user
+  - 1 | 'DG'-like scheme (c = 0)
+  - 2 | 'SD'-like scheme
+  - 3 | Huyhn scheme
+  - 4 | c+ scheme
+
+- eta_tet: c for vcjh scheme
+
 - sparse_tet
+  - 0 | Dense BLAS [default]
+  - 1 | Sparse BLAS
 
 ==== Prisms ====
 
 - upts_type_pri_tri
+  - 0 | internal points (good quadrature points)
+  - 1 | alpha optimized
+
 - upts_type_pri_1d
+  - 0 | Gauss
+  - 1 | Gauss Lobatto
+
 - vcjh_scheme_pri_1d
-- eta_pri
+  - 0 | use value of 'c' specified by user
+  - 1 | 'DG'-like scheme (c = 0)
+  - 2 | 'SD'-like scheme
+  - 3 | Huyhn scheme
+  - 4 | c+ scheme
+
+- eta_pri: c for vcjh scheme
+
 - sparse_pri
+  - 0 | Dense BLAS [default]
+  - 1 | Sparse BLAS
 
 ## **Gas Parameters**
 

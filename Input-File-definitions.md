@@ -15,124 +15,223 @@ The general format of the parameter in the file is:
 
 # Sample input file
 
-### Basic solver inputs
+### **Basic solver parameters**
 
-* equation
+- equation
+  - 0 | Solve for Euler/Navier-Stokes equation
+  - 1 | Solve for scalar advection/diffusion equation
 
-* 0 | Solve for Euler/Navier-Stokes equation
-* 1 | Solve for scalar advection/diffusion equation
+- viscous
+  - 0 | inviscid(Euler)
+  - 1 | viscous(Naiver-Stokes) [default]
 
-* order: order of polynomial representation
+- riemann_solve_type
+  - 0 | Rusanov flux
+  - 1 | Lax-Fredrich(advection/diffusion equation only)
+  - 2 | Roe flux
 
-* viscous
+- vis_riemann_solve_type
+  - 0 | LDG flux
 
-* 0 | inviscid(Euler)
-* 1 | viscous(Naiver-Stokes) [default]
+- turb_model
+  - 0 | no RANS turbulence model [default]
+  - 1 | S-A model (2D only)
 
-    opts.getScalarValue("mesh_file",mesh_file);
-    opts.getScalarValue("ic_form",ic_form,1);
-    opts.getScalarValue("test_case",test_case,0);
-    opts.getScalarValue("n_steps",n_steps);
-    opts.getScalarValue("restart_flag",restart_flag,0);
-    if (restart_flag == 1)
-    {
-        opts.getScalarValue("restart_iter",restart_iter);
-        opts.getScalarValue("n_restart_files",n_restart_files);
-    }
+- ic_form
+  - 0 | Isentropic vortex (Euler/N-S)
+  - 1 | Uniform flow (Euler/N-S) [default]
+  - 2 | Single sine wave (advection/diffusion equation)
+  - 3 | Group sine wave (group) (advection/diffusion equation)
+  - 4 | Spherical distribution (advection/diffusion equation)
+  - 5 | uniform flow (advection/diffusion equation)
+  - 6 | Up to 4th order polynomials for u, v, w (Euler/N-S)
+  - 7 | Taylor-Green vortex (Euler/N-S)
+  - 9 | Stationary shock (Euler/N-S)
+  - 10| Shock tube (Euler/N-S)
 
-    /* ---- Visualization / Monitoring / Output Parameters ---- */
+- test_case
+  - 0 | do not run test case [default]
+  - 1 | Isentropic vorted (Euler/N-S)
+  - 2 | Single sine wave (advection/diffusion equation)
+  - 3 | Group sine wave (group) (advection/diffusion equation)
+  - 4 | Spherical wave (advection/diffusion equation)
+  - 5 | Couette flow (Euler/N-S)
 
-    opts.getScalarValue("plot_freq",plot_freq,500);
-    opts.getScalarValue("data_file_name",data_file_name,string("Mesh"));
-    opts.getScalarValue("restart_dump_freq",restart_dump_freq,0);
-    opts.getScalarValue("monitor_res_freq",monitor_res_freq,100);
-    opts.getScalarValue("monitor_cp_freq",monitor_cp_freq,0);
-    opts.getScalarValue("calc_force",calc_force,0);
-    opts.getScalarValue("res_norm_type",res_norm_type,2);
-    opts.getScalarValue("error_norm_type",error_norm_type,2);
-    opts.getScalarValue("res_norm_field",res_norm_field,0);
-    opts.getScalarValue("p_res",p_res,3);
-    opts.getScalarValue("write_type",write_type,0);
-    opts.getScalarValue("inters_cub_order",inters_cub_order,3);
-    opts.getScalarValue("volume_cub_order", volume_cub_order,3);
-    opts.getScalarValue("probe",probe,0);
-    if(probe==1)
-    {
-        opts.getScalarValue("probe_file_name",probe_file_name);
-    }
-    opts.getVectorValueOptional("integral_quantities",integral_quantities);
-    opts.getVectorValueOptional("diagnostic_fields",diagnostic_fields);
-    opts.getVectorValueOptional("average_fields",average_fields);
-    n_integral_quantities = integral_quantities.get_dim(0);
-    n_diagnostic_fields = diagnostic_fields.get_dim(0);
-    n_average_fields = average_fields.get_dim(0);
+- order: order of polynomial representation
 
-    for (int i=0; i<n_integral_quantities; i++)
-    {
-        std::transform(integral_quantities(i).begin(), integral_quantities(i).end(),
-                       integral_quantities(i).begin(), ::tolower);
-    }
-    for (int i=0; i<n_diagnostic_fields; i++)
-    {
-        std::transform(diagnostic_fields(i).begin(), diagnostic_fields(i).end(),
-                       diagnostic_fields(i).begin(), ::tolower);
-    }
-    for (int i=0; i<n_average_fields; i++)
-    {
-        std::transform(average_fields(i).begin(), average_fields(i).end(),
-                       average_fields(i).begin(), ::tolower);
-    }
+- dt_type
+  - 0 | User defined time step (dt is needed)
+  - 1 | Global time stepping (CFL is needed)
+  - 2 | Local time stepping (CFL is needed)
 
-    /* ---- Basic Solver Parameters ---- */
+- n_steps: number of time steps to run
 
-    opts.getScalarValue("riemann_solve_type",riemann_solve_type);
-    opts.getScalarValue("vis_riemann_solve_type",vis_riemann_solve_type);
-    opts.getScalarValue("adv_type",adv_type);
-    opts.getScalarValue("dt_type",dt_type);
-    if (dt_type == 2 && rank == 0)
-    {
-        cout << "!!!!!!" << endl;
-        cout << "  Note: Local timestepping is still in an experimental phase,";
-        cout << "  especially for viscous simulations." << endl;
-        cout << "!!!!!!" << endl;
-    }
+- adv_type
+  - 0 | Forward Euler
+  - 1 | RK45
 
-    if (dt_type == 0)
-    {
-        opts.getScalarValue("dt",dt);
-    }
-    else
-    {
-        opts.getScalarValue("CFL",CFL);
-    }
+- tau: tau for ldg flux [default 0]
 
-    /* ---- Turbulence Modeling Parameters ---- */
+- pen_fact: penalty factor for ldg flux [default 0.5]
 
-    opts.getScalarValue("turb_model",turb_model,0);
-    opts.getScalarValue("LES",LES,0);
-    if (LES)
-    {
-        opts.getScalarValue("filter_type",filter_type);
-        opts.getScalarValue("filter_ratio",filter_ratio);
-        opts.getScalarValue("SGS_model",SGS_model);
-        opts.getScalarValue("wall_model",wall_model);
-        opts.getScalarValue("wall_layer_thickness",wall_layer_t);
-    }
+### **Restart parameters**
 
-    /* ---- Gas Parameters ---- */
+- restart_flag
+  - 0 | Start a new simulation [default]
+  - 1 | Read restart file
 
-    opts.getScalarValue("gamma",gamma,1.4);
-    opts.getScalarValue("prandtl",prandtl,.72);
-    opts.getScalarValue("S_gas",S_gas,120.);
-    opts.getScalarValue("T_gas",T_gas,291.15);
-    opts.getScalarValue("R_gas",R_gas,286.9);
-    opts.getScalarValue("mu_gas",mu_gas,1.827E-5);
+- restart_iter: Iteration number to restart from
 
+- n_restart_files: number of restart file to read
+
+### **Mesh options**
+
+- mesh_file: name of mesh file
+
+- dx_cyclic: Displacement (in x-direction) of periodic domain [default INFINITY]
+- dy_cyclic: Displacement (in y-direction) of periodic domain [default INFINITY]
+- dz_cyclic: Displacement (in z-direction) of periodic domain [default INFINITY]
+
+### **LES parameters**
+
+- LES
+  - 0 | off [default]
+  - 1 | on
+
+- filter_type
+  - 0 | Vasilyev high-order commuting filter
+  - 1 | Discrete Gaussian
+  - 2 | Modal Vandermonde
+
+- filter_ratio: specify the ratio of filter width over element size. Enter any positive real.
+
+- SGS_model
+
+  - 0 | Smagorinsky
+  - 1 | Wall Adapting Local Eddy Viscosity (WALE)
+  - 2 | WALE + Similarity Mixed (WSM)
+  - 3 | Spectral Vanishing Viscosity (SVV): simply filters the solution
+  - 4 | Bardina Similarity
+
+- wall_model
+  - 0 | No wall model
+  - 1 | Werner-Wengle model
+  - 2 | Breuer-Rodi 3-layer model
+
+- wall_layer_thickness: pecify the distance from a no-slip surface within which the wall model is applied. Enter any positive real.
+
+## **Monitoring, plotting parameters**
+
+- p_res: number of nodes to plot on each edge of the element
+
+- write_type
+  - 0 | paraview
+  - 1 | tecplot
+
+- inters_cub_order: Order of cubature rule for integrating over element interfaces
+
+- volume_cub_order: Order of cubature rule for integrating over element volumes
+
+- plot_freq: Frequency (in iterations) at which to output the solution [default 500]
+
+- data_file_name: Prefix to use for all output files ["Mesh" by default]
+
+- restart_dump_freq: Frequency at which to output a restart file
+
+- monitor_res_freq: Frequency at which the residual is computed & output to the terminal [default 100]
+
+- calc_force
+  - 0 | Don not calculate surface force
+  - 1 | calculate surface force
+
+- monitor_cp_freq Frequency at which the Cp on wall boundaries is output to a file [default 1000]
+
+- res_norm_type
+  - 0 | infinity norm
+  - 1 | L1 norm
+  - 2 | L2 norm
+
+- error_norm_type
+  - 0 | infinity norm
+  - 1 | L1 norm
+  - 2 | L2 norm
+
+- diagnostic_fields
+  - available fields: u v w energy mach pressure vorticity q_criterion(3D only) sensor
+
+- average_fields
+  - available fields: rho_average u_average v_average w_average e_everage
+
+- integral_quantities
+  - available fields: kineticenergy enstropy pressuredilatation straincolonproduct devstraincolonproduct
+
+- probe
+  - 0 | Do not set numerical probes
+  - 1 | Set numerical probes
+
+- probe_file_name name of probe input file
+
+## **Element parameters**
+
+==== Tris ====
+
+- upts_type_tri      0
+
+- fpts_type_tri      0
+
+- vcjh_scheme_tri
+  - 0 | use value of 'c' specified by user
+  - 1 | 'DG'-like scheme (c = 0)
+  - 2 | 'SD'-like scheme
+  - 3 | Huyhn scheme
+  - 4 | c+ scheme
+
+- c_tri: c for vcjh scheme
+
+=== Quads ====
+
+- upts_type_quad
+- vcjh_scheme_quad
+- eta_quad
+- sparse_quad
+
+==== Hexs ====
+
+- upts_type_hexa
+- vcjh_scheme_hexa
+- eta_hexa
+- sparse_hexa
+
+==== Tets ====
+
+- upts_type_tet
+- fpts_type_tet
+- vcjh_scheme_tet
+- eta_tet
+- sparse_tet
+
+==== Prisms ====
+
+- upts_type_pri_tri
+- upts_type_pri_1d
+- vcjh_scheme_pri_1d
+- eta_pri
+- sparse_pri
+
+## **Gas Parameters**
+
+- gamma: ratio of specific heat [default 1.4]
+- prandtl: prandtl number [default 0.72]
+- S_gas: "S" from Sutherland's Law for viscosity [default 120.]
+- T_gas: emperature of the gas for Sutherland's Law in Kelvin [default 291.15]
+- R_gas: Ideal gas constant [default 286.9]
+- mu_gas: Dynamic viscosity (kg/m-s) [default 1.827E-05]
+- fix_vis
+  - 0 | fixed viscosity
+  - 1 | Sutherland's Law
     /* ---- Boundary Conditions ---- */
 
-    opts.getScalarValue("dx_cyclic",dx_cyclic,(double)INFINITY);
-    opts.getScalarValue("dy_cyclic",dy_cyclic,(double)INFINITY);
-    opts.getScalarValue("dz_cyclic",dz_cyclic,(double)INFINITY);
+## **Boundary conditions**
 
     //Sub_In_Simp(use T_freestream)
     opts.getScalarValue("Sub_In_Simp",Sub_In_Simp,0);
@@ -322,36 +421,6 @@ The general format of the parameter in the file is:
         }
     }
 
-    /* ---- FR Element Solution Point / Correction Function Parameters ---- */
-// Tris
-    opts.getScalarValue("upts_type_tri",upts_type_tri,0);
-    opts.getScalarValue(" fpts_type_tri",fpts_type_tri,0);
-    opts.getScalarValue("vcjh_scheme_tri",vcjh_scheme_tri,0);
-    opts.getScalarValue("c_tri",c_tri,0.);
-    opts.getScalarValue("sparse_tri",sparse_tri,0);
-// Quads
-    opts.getScalarValue("upts_type_quad",upts_type_quad,0);
-    opts.getScalarValue("vcjh_scheme_quad",vcjh_scheme_quad,0);
-    opts.getScalarValue("eta_quad",eta_quad,0.);
-    opts.getScalarValue("sparse_quad",sparse_quad,0);
-// Hexs
-    opts.getScalarValue("upts_type_hexa",upts_type_hexa,0);
-    opts.getScalarValue("vcjh_scheme_hexa",vcjh_scheme_hexa,0);
-    opts.getScalarValue("eta_hexa",eta_hexa,0.);
-    opts.getScalarValue("sparse_hexa",sparse_hexa,0);
-// Tets
-    opts.getScalarValue("upts_type_tet",upts_type_tet,0);
-    opts.getScalarValue("fpts_type_tet",fpts_type_tet,0);
-    opts.getScalarValue("vcjh_scheme_tet",vcjh_scheme_tet,0);
-    opts.getScalarValue("c_tet",c_tet,0.);
-    opts.getScalarValue("eta_tet",eta_tet,0.);
-    opts.getScalarValue("sparse_tet",sparse_tet,0);
-// Prisms
-    opts.getScalarValue("upts_type_pri_tri",upts_type_pri_tri,0);
-    opts.getScalarValue("upts_type_pri_1d",upts_type_pri_1d,0);
-    opts.getScalarValue("vcjh_scheme_pri_1d",vcjh_scheme_pri_1d,0);
-    opts.getScalarValue("eta_pri",eta_pri,0.);
-    opts.getScalarValue("sparse_pri",sparse_pri);
 
     /* ---- Advection-Diffusion Parameters ---- */
     if (equation == 1)

@@ -13,9 +13,6 @@ The general format of the parameter in the file is:
 
 ***
 
-
-# Sample input file
-
 ### **Basic solver parameters**
 
 - equation

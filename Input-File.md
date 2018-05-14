@@ -1,3 +1,4 @@
+## **Input file definitions**
 The input file controls all the operations performed by HiFiLES. All available parameters are given below:
 
 The general format of the parameter in the file is:

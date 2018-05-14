@@ -4,7 +4,7 @@ Parameters related to numerical probes are all put into an individual input file
 
 There are 3 types of numerical probes available to the users. The first one is ```point inputs```, where User gives the coordinates of arbitrary number of points to sample on. The second one is ```line inputs```, where user gives parameters that can define a series of probe points along a line in space. The last one and also the most powerful one is the ```gambit mesh file input```, where user can create a surface or volume mesh using the powerful gambit software to define a large number of numerical probes. If the mesh is surface mesh, then the program will also write the surface area and unit surface normal to the probe output files.
 
-**Note**: The input coordinates and mesh of probe input file should all be non-dimensional which is consistent with the computational mesh while outputs are all in SI units.
+**Note**: The input coordinates and mesh of probe input file should all be non-dimensional which is consistent with the computational mesh while outputs are all dimensional in SI units.
 
 ***For example:*** If in the main input file, the ```L_free_stream``` is set to be 0.025,  then the probe coordinates and areas of surface mesh elements will be scaled by 0.025 and 0.025^2 respectively to get the dimensional length and area.
 

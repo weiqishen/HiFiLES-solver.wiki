@@ -1,4 +1,4 @@
-# Numerical probes input
+## Numerical probes input definition
 
 Parameters related to numerical probes are all put into an individual input file. The name of the probe input file is given to the main input file through ```probe_file_name```. The input format is the same as the main input file.
 

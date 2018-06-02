@@ -66,7 +66,7 @@ The general format of the parameter in the file is:
 
 - adv_type
   - 0 | Forward Euler
-  - 1 | RK25
+  - 1 | RK24
   - 2 | RK34
   - 3 | RK45
   - 4 | RK414
@@ -81,7 +81,7 @@ The general format of the parameter in the file is:
   - 0 | off
   - 1 | on
 
-- N_under: under sampling polynomial order (must be smaller than `Order`, recommend `1/2~2/3*Order`) [default `Order-1`]
+- N_under: under sampling polynomial order (recommend `1/2~2/3*Order`) [default `Order-1`]
 
 ### **Restart parameters**
 

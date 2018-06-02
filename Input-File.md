@@ -72,6 +72,14 @@ The general format of the parameter in the file is:
 
 - pen_fact: penalty factor for ldg flux [default 0.5]
 
+### **De-aliasing method**
+
+- over_int: over-integration [default 0]
+  - 0 | off
+  - 1 | on
+
+- N_under: under sampling polynomial order (must be smaller than `Order`, recommend `1/2~2/3*Order`) [default `Order-1`]
+
 ### **Restart parameters**
 
 - restart_flag

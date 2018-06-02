@@ -1,7 +1,3 @@
-# HiFiLES updates
-
-***
-
 ## Previous HiFiLES upgrades 2017-2018
 
 - [x] Rewrote BC input and implementation to enable more flexible and robust boundary conditions

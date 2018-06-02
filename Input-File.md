@@ -66,7 +66,10 @@ The general format of the parameter in the file is:
 
 - adv_type
   - 0 | Forward Euler
-  - 1 | RK45
+  - 1 | RK25
+  - 2 | RK34
+  - 3 | RK45
+  - 4 | RK414
 
 - tau: tau for ldg flux [default 0]
 

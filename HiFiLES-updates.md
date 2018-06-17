@@ -4,23 +4,27 @@
 
 - [x] Rewrote non-dimensionalization
 
-- [x] Fixed shock capturing method for tensor product elements
+- [x] Fixed concentration method for tensor product elements
 
 - [x] Added new initial conditions (patch, shock, complex vortex)
 
 - [x] Added numerical probes for all supported element types
 
-- [x] fixed some critical bugs to make the program more efficient and stable
+- [x] Fixed some critical bugs to make the program more efficient and stable
+
+- [x] Added MKL and sparse matrix solver support (3X faster than baseline BLAS)
 
 ## New plan for HiFiLES 2018-
 
 - [x] Low storage SSP-RK
 
-- [x] Polynomial dealiasing
+- [x] Polynomial de-aliasing(unlock very high order turbulence simulation)
 
-- [ ] General shock capturing method(filters or limiters)
+- [x] Perrson's shock detector with exponential filter for all types of elements
 
-- [ ] Stablize SGS models
+- [ ] Local Fourier Spectral filter
+
+- [ ] Stabilize SGS models
 
 - [ ] Roe flux in 3D
 
@@ -30,4 +34,4 @@
 
 - [ ] Parallel output using TecIO 2017 pack
 
-- [ ] Parrallel binary restart file I/O
+- [ ] Parallel binary restart file I/O

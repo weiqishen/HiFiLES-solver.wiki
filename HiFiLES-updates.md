@@ -22,9 +22,9 @@
 
 - [x] Perrson's shock detector with exponential filter for all types of elements
 
-- [ ] Local Fourier Spectral filter
+- [ ] test filters for all types of elements
 
-- [ ] Stabilize SGS models
+- [x] Stabilize SGS models
 
 - [ ] Roe flux in 3D
 
@@ -32,6 +32,6 @@
 
 - [ ] S-A turbulence model in 3D
 
-- [ ] Parallel output using TecIO 2017 pack
+- [x] Parallel output using CGNS
 
-- [ ] Parallel binary restart file I/O
+- [ ] Parallel restart file I/O using CGNS

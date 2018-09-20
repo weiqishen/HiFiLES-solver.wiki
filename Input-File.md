@@ -1,17 +1,20 @@
-## **Input file definitions**
+# Input parameter definitions
+
 The input file controls all the operations performed by HiFiLES. All available parameters are given below:
 
 The general format of the parameter in the file is:
 
-1. For scalar input
+1. For scalar input:
 
 ```<parameter name> <parameter value>```
 
-2. For vector input
+2. For vector input:
 
 ```<parameter name> <number of values> <value 1> <value 2>....<value n>```
 
 ***
+
+## Sample input file
 
 ### **Basic solver parameters**
 
@@ -46,6 +49,8 @@ The general format of the parameter in the file is:
   - 7 | Taylor-Green vortex (Euler/N-S)
   - 9 | Stationary shock (Euler/N-S)
   - 10| Shock tube (Euler/N-S)
+
+- x_shock_ic: x location of the shock for stationary shock and shock tube
 
 - test_case
   - 0 | do not run test case [default]
@@ -115,7 +120,6 @@ The general format of the parameter in the file is:
 - filter_ratio: specify the ratio of filter width over element size. Enter any positive real.
 
 - SGS_model
-
   - 0 | Smagorinsky
   - 1 | Wall Adapting Local Eddy Viscosity (WALE)
   - 2 | WALE + Similarity Mixed (WSM)
@@ -129,17 +133,13 @@ The general format of the parameter in the file is:
 
 - wall_layer_thickness: pecify the distance from a no-slip surface within which the wall model is applied. Enter any positive real.
 
-## **Monitoring, plotting parameters**
+### **Monitoring, plotting parameters**
 
 - p_res: number of nodes to plot on each edge of the element
 
 - write_type
   - 0 | paraview
   - 1 | tecplot
-
-- inters_cub_order: Order of cubature rule for integrating over element interfaces
-
-- volume_cub_order: Order of cubature rule for integrating over element volumes
 
 - plot_freq: Frequency (in iterations) at which to output the solution [default 500]
 
@@ -180,7 +180,7 @@ The general format of the parameter in the file is:
 
 - probe_file_name name of probe input file
 
-## **Element parameters**
+### **Element parameters**
 
 ==== Tris ====
 
@@ -285,7 +285,7 @@ The general format of the parameter in the file is:
   - 0 | Dense BLAS [default]
   - 1 | Sparse BLAS
 
-## **Gas Parameters**
+### **Gas Parameters**
 
 - gamma: ratio of specific heat [default 1.4]
 - prandtl: prandtl number [default 0.72]
@@ -297,215 +297,102 @@ The general format of the parameter in the file is:
   - 0 | fixed viscosity
   - 1 | Sutherland's Law
     /* ---- Boundary Conditions ---- */
+- prandtl_t: turbulent Prandtl number for turbulent models [default 0.9]
 
-## **Boundary conditions**
+### **Boundary conditions**
 
-    //Sub_In_Simp(use T_freestream)
-    opts.getScalarValue("Sub_In_Simp",Sub_In_Simp,0);
-    if (Sub_In_Simp)
-    {
-        opts.getScalarValue("Mach_Sub_In_Simp",Mach_Sub_In_Simp);
-        opts.getScalarValue("Rho_Sub_In_Simp",Rho_Sub_In_Simp);
-        opts.getScalarValue("nx_sub_in_simp",nx_sub_in_simp,1.);
-        opts.getScalarValue("ny_sub_in_simp",ny_sub_in_simp,0.);
-        opts.getScalarValue("nz_sub_in_simp",nz_sub_in_simp,0.);
-    }
-    //Sub_In_Simp2
-    opts.getScalarValue("Sub_In_Simp2",Sub_In_Simp2,0);
-    if (Sub_In_Simp2)
-    {
-        if (Sub_In_Simp)
-        {
-            opts.getScalarValue("Mach_Sub_In_Simp2",Mach_Sub_In_Simp2);
-            opts.getScalarValue("Rho_Sub_In_Simp2",Rho_Sub_In_Simp2);
-            opts.getScalarValue("nx_sub_in_simp2",nx_sub_in_simp2,1.);
-            opts.getScalarValue("ny_sub_in_simp2",ny_sub_in_simp2,0.);
-            opts.getScalarValue("nz_sub_in_simp2",nz_sub_in_simp2,0.);
-        }
-        else
-        {
-            FatalError("Sub_In_Simp has to be set");
+The boundary condition are in the following form
 
-        }
+- bc_[*name of boundary*]_type: type of the boundary in the mesh file with name [*name of boundary*]
+- bc_[*name of boundary*]_[param]: paramter needed by the boundary, can be found in source code
 
-    }
-    //Sub_In_Char
-    opts.getScalarValue("Sub_In_Char", Sub_In_char,0);
-    if(Sub_In_char)
-    {
-        opts.getScalarValue("P_Total_Nozzle",P_Total_Nozzle);
-        opts.getScalarValue("T_Total_Nozzle",T_Total_Nozzle);
-        opts.getScalarValue("Pressure_Ramp",Pressure_Ramp,0);
-        opts.getScalarValue("nx_sub_in_char",nx_sub_in_char,1.);
-        opts.getScalarValue("ny_sub_in_char",ny_sub_in_char,0.);
-        opts.getScalarValue("nz_sub_in_char",nz_sub_in_char,0.);
-        if (Pressure_Ramp)
-        {
-            opts.getScalarValue("P_Ramp_Coeff",P_Ramp_Coeff,0.);
-            opts.getScalarValue("T_Ramp_Coeff",T_Ramp_Coeff,0.);
-            opts.getScalarValue("P_Total_Old",P_Total_Old);
-            opts.getScalarValue("T_Total_Old",T_Total_Old,T_free_stream);
-        }
-    }
-    //Sub_Out
-    opts.getScalarValue("Sub_Out",Sub_Out,0);
-    if (Sub_Out)
-    {
-        opts.getScalarValue("P_Sub_Out",P_Sub_Out);
-        opts.getScalarValue("T_total_Sub_Out",T_total_Sub_Out);
-    }
-    //Sup_In
-    opts.getScalarValue("Sup_In",Sup_In,0);
-    if (Sup_In)
-    {
-        opts.getScalarValue("P_Sup_In",P_Sup_In);
-        opts.getScalarValue("Mach_Sup_In",Mach_Sup_In);
-        opts.getScalarValue("nx_sup_in",nx_sup_in,1.);
-        opts.getScalarValue("ny_sup_in",ny_sup_in,0.);
-        opts.getScalarValue("nz_sup_in",nz_sup_in,0.);
-        opts.getScalarValue("T_sup_in",T_sup_in);
-    }
-    //Sup_In2
-    opts.getScalarValue("Sup_In2",Sup_In2,0);
-    if (Sup_In2)
-    {
-        if (Sup_In)
-        {
-            opts.getScalarValue("P_Sup_In2",P_Sup_In2);
-            opts.getScalarValue("Mach_Sup_In2",Mach_Sup_In2);
-            opts.getScalarValue("nx_sup_in2",nx_sup_in2,1.);
-            opts.getScalarValue("ny_sup_in2",ny_sup_in2,0.);
-            opts.getScalarValue("nz_sup_in2",nz_sup_in2,0.);
-            opts.getScalarValue("T_sup_in2",T_sup_in2);
-        }
-        else
-        {
-            FatalError("Sup_In has to be set");
-        }
-    }
-    //Sup_In3
-    opts.getScalarValue("Sup_In3",Sup_In3,0);
-    if (Sup_In3)
-    {
-        if (Sup_In&&Sup_In2)
-        {
-            opts.getScalarValue("P_Sup_In3",P_Sup_In3);
-            opts.getScalarValue("Mach_Sup_In3",Mach_Sup_In3);
-            opts.getScalarValue("nx_sup_in3",nx_sup_in3,1.);
-            opts.getScalarValue("ny_sup_in3",ny_sup_in3,0.);
-            opts.getScalarValue("nz_sup_in3",nz_sup_in3,0.);
-            opts.getScalarValue("T_sup_in3",T_sup_in3);
-        }
-        else
-        {
-            FatalError("Sup_In and Sup_In2 has to be set");
-        }
-    }
-//Far_Field
-    opts.getScalarValue("Far_Field",Far_Field,0);
-    if (Far_Field)
-    {
-        opts.getScalarValue("P_Far_Field",P_Far_Field);
-        opts.getScalarValue("Mach_Far_Field",Mach_Far_Field);
-        opts.getScalarValue("nx_far_field",nx_far_field,1.);
-        opts.getScalarValue("ny_far_field",ny_far_field,0.);
-        opts.getScalarValue("nz_far_field",nz_far_field,0.);
-        opts.getScalarValue("T_far_field",T_far_field);
-    }
+### **Reference values**
 
-//free_stream values are used for reference values
-    opts.getScalarValue("Mach_free_stream",Mach_free_stream,1.);
-    opts.getScalarValue("L_free_stream",L_free_stream,1.);
-    opts.getScalarValue("T_free_stream",T_free_stream,300.);
-    opts.getScalarValue("rho_free_stream",rho_free_stream,1.17723946);
+- Mach_free_stream: reference Mach number to define refence velocity $U^*$ [default 1.0]
+- L_free_stream: reference length $L^*$ [default 1.0]
+- T_free_stream: reference temperature $T^*$  [default 300.0]
+- rho_free_stream: reference densith $\rho^*$  [default 1.17723946]
 
+**NOTE: These values are used to non-dimensionalize the equation for viscous simualtion only before the simualtion start.**
 
-//Wall
-    opts.getScalarValue("Mach_wall",Mach_wall,0.);
-    opts.getScalarValue("nx_wall",nx_wall,0.);
-    opts.getScalarValue("ny_wall",ny_wall,0.);
-    opts.getScalarValue("nz_wall",nz_wall,0.);
-    opts.getScalarValue("T_wall",T_wall,300.);
+### **Initial conditions**
 
-    opts.getScalarValue("fix_vis",fix_vis,1.);
-    opts.getScalarValue("tau",tau,0.);
-    opts.getScalarValue("pen_fact",pen_fact,0.5);
+1. For viscous flow, HiFiLES need:
 
-    /* ---- Initial Conditions ---- */
-    if(viscous)
-    {
-        opts.getScalarValue("Mach_c_ic",Mach_c_ic);
-        opts.getScalarValue("nx_c_ic",nx_c_ic,1.);
-        opts.getScalarValue("ny_c_ic",ny_c_ic,0.);
-        opts.getScalarValue("nz_c_ic",nz_c_ic,0.);
-        opts.getScalarValue("T_c_ic",T_c_ic);
-    }
-//Inviscid
-    else
-    {
-        opts.getScalarValue("u_c_ic",u_c_ic);
-        opts.getScalarValue("v_c_ic",v_c_ic);
-        opts.getScalarValue("w_c_ic",w_c_ic);
-        opts.getScalarValue("p_c_ic",p_c_ic);
-    }
-    opts.getScalarValue("rho_c_ic",rho_c_ic);
+- Mach_c_ic: initial Mach number
+- nx_c_ic: x component of velocity direction vector [default 1]
+- ny_c_ic：y component of velocity direction vector [default 0]
+- nz_c_ic：z component of velocity direction vector [default 0]
+- T_c_ic: initial temperature
+- rho_c_ic: initial density
 
-    /* ---- solution patch ---- */
-    opts.getScalarValue("patch",patch,0);
-    if(patch)
-    {
-        opts.getScalarValue("patch_type",patch_type,0);//0: vortex
-        opts.getScalarValue("patch_freq",patch_freq,0);//0: patch once
-        if (patch_type==0)//vortex patch
-        {
-            opts.getScalarValue("Mv",Mv,0.5);
-            opts.getScalarValue("ra",ra,0.075);
-            opts.getScalarValue("rb",rb,0.175);
-            opts.getScalarValue("xc",xc,0.25);
-            opts.getScalarValue("yc",yc,0.5);
-        }
-        else if (patch_type==1) //uniform patch for x>patch_x with ics
-        {
-            opts.getScalarValue("patch_x",patch_x);
-        }
-    }
+2. For inviscid flow, HiFiLES need:
 
-    /* ---- stationary shock/shock tube ic----*/
-    if(ic_form==9||ic_form==10)
-        opts.getScalarValue("x_shock_ic",x_shock_ic);
+- u_c_ic: initial x velocity
+- v_c_ic: initial y velocity
+- w_c_ic： iniital z velocity
+- p_c_ic: initial pressure
+- rho_c_ic: initial density
 
-    /* ---- Shock Capturing / Filtering ---- */
+### **Solution patch**
 
-    opts.getScalarValue("ArtifOn",ArtifOn,0);
-    if (ArtifOn)
-    {
-        opts.getScalarValue("artif_type",artif_type,1); //default: concentration method
-        opts.getScalarValue("s0",s0);
-        if(artif_type==1)
-        {
-            opts.getScalarValue("con_fact",con_fact,36.0);
-            opts.getScalarValue("con_exp",con_exp,4.0);
-        }
-    }
+- patch [default 0]
+  - 0: do not use solution patch
+  - 1: use solution patch
+- patch_type [default 0]
+  - 0: vortex
+  - 1: uniform flow patch
 
+- patch_freq
+  - 0: patch once
+  - other value: number of iterations to impose the path
 
-    /* ---- Advection-Diffusion Parameters ---- */
-    if (equation == 1)
-    {
-        opts.getScalarValue("wave_speed_x",wave_speed(0));
-        opts.getScalarValue("wave_speed_y",wave_speed(1));
-        opts.getScalarValue( "wave_speed_z",wave_speed(2));
-        opts.getScalarValue("diff_coeff",diff_coeff,0.);
-        opts.getScalarValue("lambda",lambda);
-    }
+Parameter for composite vortex patch
 
-    /* ---- Uncategorized / Other ---- */
+- Mv: Max Mach number of the vortex [default 0.5]
+- ra: inner radius for the vortex [default 0.075]
+- rb: outer radius for the vortex [default 0.175]
+- xc: x position of the vortex centroid [default 0.25]
+- yc: y postiton of the vortex centroid [default 0.5]
 
-    opts.getScalarValue("const_src",const_src,0.);
-    opts.getScalarValue("body_forcing",forcing,0);
-    opts.getScalarValue("perturb_ic",perturb_ic,0);
+Parameters for uniform patch
 
-// NOTE: the input file line must look like "x_coeffs <# coeffs> x1 x2 x3..."
-    opts.getVectorValueOptional("x_coeffs",x_coeffs);
-    opts.getVectorValueOptional("y_coeffs",y_coeffs);
-    opts.getVectorValueOptional("z_coeffs",z_coeffs);
+- patch_x: uniform patch for x>patch_x
+
+### **Shock capturing / dealiasing**
+
+- over_int: over-integration de-aliasing mehtod [default 0]
+  - 0: off
+  - 1: on
+- N_under: under sampling order [default order-1]
+
+### **Shock capturing / dealiasing**
+
+- over_int: over-integration de-aliasing mehtod [default 0]
+  - 0: off
+  - 1: on
+- N_under: under sampling order [default order-1]
+
+- shock_cap: shock capturing method [default 0]
+  - 0: off
+  - 1: exponential filter
+- shock_det: shock detector
+  - 0: Persson's method
+  - 1: concentration method
+- s0:threshold to apply artifitial dissipation
+- expf_fac: the strength of the expoenetial filter [default 36.0]
+- expf_order: the order of the exponential filter [default 4.0]
+
+### **Advection-Diffusion Parameters**
+
+- wave_speed_x: wave speed in x direction
+- wave_speed_y: wave speed in y direction [default 0]
+- wave_speed_z: wave speed in z direction [default 0]
+- diff_coeff: diffusion coefficient [default 0]
+- lambda: parameter for Lax-Fredrich flux
+
+### **Uncategorized / Other**
+
+- const_src [default 0]
+- body_forcing [default 0]
+- perturb_ic  [default 0]

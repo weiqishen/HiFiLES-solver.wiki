@@ -12,6 +12,7 @@ The general format of the parameter in the file is:
 
 ```<parameter name> <number of values> <value 1> <value 2>....<value n>```
 
+**NOTE: All values in input file should be dimensional**
 ***
 
 ## Sample input file

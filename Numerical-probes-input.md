@@ -44,7 +44,7 @@ All the available options and parameters of probe inputs are given below:
 ```c++
 surf <name>
 {
-    circle (<centroid vecto>) (<orientation vector>) (radius n_layers)
+    circle (<centroid vector>) (<orientation vector>) (radius n_layers)
     cone (<starting point vector>) (<orientation vector>) (radius0 radius1 n_layers_r) (length n_layers_l)
     ...
 }

@@ -26,6 +26,8 @@
 
 - [x] Stabilize SGS models
 
+- [x] HLLC Riemann Solver
+
 - [ ] Roe flux in 3D
 
 - [ ] BR2 viscous flux in 2/3D

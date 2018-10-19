@@ -12,7 +12,6 @@ The general format of the parameter in the file is:
 
 ```<parameter name> <number of values> <value 1> <value 2>....<value n>```
 
-**NOTE: All values in input file should be dimensional**
 ***
 
 ## Sample input file
@@ -25,15 +24,16 @@ The general format of the parameter in the file is:
 
 - viscous
   - 0 | inviscid(Euler)
-  - 1 | viscous(Naiver-Stokes) [default]
+  - 1 | viscous(Naiver-Stokes)
 
 - riemann_solve_type
   - 0 | Rusanov flux
   - 1 | Lax-Fredrich(advection/diffusion equation only)
   - 2 | Roe flux
+  - 3 | HLLC flux
 
 - vis_riemann_solve_type
-  - 0 | LDG flux
+  - 0 | LDG flux [default]
 
 - turb_model
   - 0 | no RANS turbulence model [default]
@@ -51,11 +51,11 @@ The general format of the parameter in the file is:
   - 9 | Stationary shock (Euler/N-S)
   - 10| Shock tube (Euler/N-S)
 
-- x_shock_ic: x location of the shock for stationary shock and shock tube
+- x_shock_ic: non-dimensionalized x location of the shock for stationary shock and shock tube, chosen according to mesh file
 
 - test_case
   - 0 | do not run test case [default]
-  - 1 | Isentropic vorted (Euler/N-S)
+  - 1 | Isentropic vortex (Euler/N-S)
   - 2 | Single sine wave (advection/diffusion equation)
   - 3 | Group sine wave (group) (advection/diffusion equation)
   - 4 | Spherical wave (advection/diffusion equation)
@@ -77,9 +77,9 @@ The general format of the parameter in the file is:
   - 3 | RK45
   - 4 | RK414
 
-- tau: tau for ldg flux [default 0]
+- ldg_tau: tau for ldg flux [default 0]
 
-- pen_fact: penalty factor for ldg flux [default 0.5]
+- ldg_beta: penalty factor for ldg flux [default 0.5]
 
 ### **De-aliasing method**
 
@@ -136,17 +136,17 @@ The general format of the parameter in the file is:
 
 ### **Monitoring, plotting parameters**
 
-- p_res: number of nodes to plot on each edge of the element
+- p_res: number of nodes to plot on each edge of the element [default 2]
 
 - write_type
   - 0 | paraview
   - 1 | tecplot
 
-- plot_freq: Frequency (in iterations) at which to output the solution [default 500]
+- plot_freq: Frequency (in iterations) at which to output the solution [default INFINITY]
 
 - data_file_name: Prefix to use for all output files ["Mesh" by default]
 
-- restart_dump_freq: Frequency at which to output a restart file
+- restart_dump_freq: Frequency at which to output a restart file [default INFINITY]
 
 - monitor_res_freq: Frequency at which the residual is computed & output to the terminal [default 100]
 
@@ -154,17 +154,17 @@ The general format of the parameter in the file is:
   - 0 | Don not calculate surface force
   - 1 | calculate surface force
 
-- monitor_cp_freq Frequency at which the Cp on wall boundaries is output to a file [default 1000]
+- monitor_cp_freq Frequency at which the Cp on wall boundaries is output to a file [default INFINITY]
 
 - res_norm_type
   - 0 | infinity norm
   - 1 | L1 norm
-  - 2 | L2 norm
+  - 2 | L2 norm [default]
 
 - error_norm_type
   - 0 | infinity norm
   - 1 | L1 norm
-  - 2 | L2 norm
+  - 2 | L2 norm [default]
 
 - diagnostic_fields
   - available fields: u v w energy mach pressure vorticity q_criterion(3D only) sensor
@@ -174,12 +174,6 @@ The general format of the parameter in the file is:
 
 - integral_quantities
   - available fields: kineticenergy enstropy pressuredilatation straincolonproduct devstraincolonproduct
-
-- probe
-  - 0 | Do not set numerical probes
-  - 1 | Set numerical probes
-
-- probe_file_name name of probe input file
 
 ### **Element parameters**
 
@@ -351,21 +345,14 @@ The boundary condition are in the following form
 Parameter for composite vortex patch
 
 - Mv: Max Mach number of the vortex [default 0.5]
-- ra: inner radius for the vortex [default 0.075]
-- rb: outer radius for the vortex [default 0.175]
-- xc: x position of the vortex centroid [default 0.25]
-- yc: y postiton of the vortex centroid [default 0.5]
+- ra: non-dimensional inner radius for the vortex [default 0.075]
+- rb: non-dimensional outer radius for the vortex [default 0.175]
+- xc: non-dimensional x position of the vortex centroid [default 0.25]
+- yc: non-dimensional y postiton of the vortex centroid [default 0.5]
 
 Parameters for uniform patch
 
-- patch_x: uniform patch for x>patch_x
-
-### **Shock capturing / dealiasing**
-
-- over_int: over-integration de-aliasing mehtod [default 0]
-  - 0: off
-  - 1: on
-- N_under: under sampling order [default order-1]
+- patch_x: uniform patch for non-dimensionalized coordinate x>patch_x with initial conditions
 
 ### **Shock capturing / dealiasing**
 

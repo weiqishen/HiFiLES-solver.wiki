@@ -22,7 +22,7 @@ All the available options and parameters of probe inputs are given below:
   - 1 | From script
   - 2 | From Gambit mesh file
 
-- probe_freq: Frequency (in iterations) at which to output the sample data
+- probe_freq: Frequency (in number of iterations) at which to output the sample data
 
 ### **From script**
 
@@ -35,6 +35,11 @@ All the available options and parameters of probe inputs are given below:
 ### **Script file format**
 
 ```c++
+volume <name>
+{
+    cube (<origin vector>) (<n_xyz vector>) (<d_xyz vector>)
+}
+
 surf <name>
 {
     circle (<centroid vector>) (<orientation vector>) (radius n_layers)

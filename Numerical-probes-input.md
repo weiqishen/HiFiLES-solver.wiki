@@ -40,7 +40,7 @@ volume <name>
     cube (<origin vector>) (<n_xyz vector>) (<d_xyz vector>)
 }
 
-surf <name>
+surface <name>
 {
     circle (<centroid vector>) (<orientation vector>) (radius n_layers)
     cone (<starting point vector>) (<orientation vector>) (radius0 radius1 n_layers_r) (length n_layers_l)

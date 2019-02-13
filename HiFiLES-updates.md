@@ -1,4 +1,4 @@
-## Previous HiFiLES upgrades 2017-2018
+## Previous HiFiLES updates 2017-2018
 
 - [x] Rewrote viscous and inviscid BC implementation
 

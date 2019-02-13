@@ -14,26 +14,24 @@
 
 - [x] Added MKL and sparse matrix solver support (3X faster than baseline BLAS)
 
-## New plan for HiFiLES 2018-
-
 - [x] Low storage SSP-RK
 
 - [x] Polynomial de-aliasing(unlock very high order turbulence simulation)
 
 - [x] Perrson's shock detector with exponential filter for all types of elements
 
-- [ ] test filters for all types of elements
-
 - [x] Stabilize SGS models
 
 - [x] HLLC Riemann Solver
 
-- [ ] Roe flux in 3D
+- [x] Parallel output using CGNS
 
-- [ ] BR2 viscous flux in 2/3D
+## New plan for HiFiLES 2019
+
+- [ ] test filters for all types of elements
+
+- [ ] Roe flux in 3D
 
 - [ ] S-A turbulence model in 3D
 
-- [x] Parallel output using CGNS
-
-- [ ] Parallel restart file I/O using CGNS
+- [ ] Parallel restart file/probe file I/O using hdf5

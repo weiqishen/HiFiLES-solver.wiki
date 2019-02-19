@@ -51,7 +51,7 @@ The general format of the parameter in the file is:
   - 9 | Stationary shock (Euler/N-S)
   - 10| Shock tube (Euler/N-S)
 
-- x_shock_ic: non-dimensionalized x location of the shock for stationary shock and shock tube, chosen according to mesh file
+- x_shock_ic: non-dimensional x location of the shock for stationary shock and shock tube (chosen according to mesh file)
 
 - test_case
   - 0 | do not run test case [default]
@@ -80,14 +80,6 @@ The general format of the parameter in the file is:
 - ldg_tau: tau for ldg flux [default 0]
 
 - ldg_beta: penalty factor for ldg flux [default 0.5]
-
-### **De-aliasing method**
-
-- over_int: over-integration [default 0]
-  - 0 | off
-  - 1 | on
-
-- N_under: under sampling polynomial order (recommend `1/2~2/3*Order`) [default `Order-1`]
 
 ### **Restart parameters**
 
@@ -141,6 +133,7 @@ The general format of the parameter in the file is:
 - write_type
   - 0 | paraview
   - 1 | tecplot
+  - 2 | CGNS
 
 - plot_freq: Frequency (in iterations) at which to output the solution [default INFINITY]
 
@@ -153,6 +146,8 @@ The general format of the parameter in the file is:
 - calc_force
   - 0 | Don not calculate surface force
   - 1 | calculate surface force
+
+- area_ref: non-dimensional reference area to calculate surface force coefficients
 
 - monitor_cp_freq Frequency at which the Cp on wall boundaries is output to a file [default INFINITY]
 
@@ -167,7 +162,7 @@ The general format of the parameter in the file is:
   - 2 | L2 norm [default]
 
 - diagnostic_fields
-  - available fields: u v w energy mach pressure vorticity q_criterion(3D only) sensor
+  - available fields: u v w energy mach pressure vorticity q_criterion(3D only) scaled_q_criterion(3D only) sensor
 
 - average_fields
   - available fields: rho_average u_average v_average w_average e_everage
@@ -338,10 +333,6 @@ The boundary condition are in the following form
   - 0: vortex
   - 1: uniform flow patch
 
-- patch_freq
-  - 0: patch once
-  - other value: number of iterations to impose the path
-
 Parameter for composite vortex patch
 
 - Mv: Max Mach number of the vortex [default 0.5]
@@ -352,14 +343,14 @@ Parameter for composite vortex patch
 
 Parameters for uniform patch
 
-- patch_x: uniform patch for non-dimensionalized coordinate x>patch_x with initial conditions
+- patch_x: uniform patch for non-dimensional coordinate x>patch_x with initial conditions
 
 ### **Shock capturing / dealiasing**
 
 - over_int: over-integration de-aliasing mehtod [default 0]
   - 0: off
   - 1: on
-- N_under: under sampling order [default order-1]
+- N_under: under sampling polynomial order (recommend `1/2~2/3*Order`) [default `Order-1`]
 
 - shock_cap: shock capturing method [default 0]
   - 0: off

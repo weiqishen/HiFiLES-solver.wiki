@@ -19,6 +19,6 @@ U^* = U / U_{ref} ,   U_{ref} = M_{ref} * sqrt(gamma * R_{gas} * T_{ref})
 
 R_{gas}^* = (R_gas * T_{ref}) / (uvw_{ref} * uvw_{ref});
 
-All parameters read from input file are dimensional(except those explicitly pointed out in input file page, mostly related to mesh), then reference values are used to non-dimensionalize the parameters. All data during the computational process is non-dimensional.
+All parameters read from input file are dimensional (except those explicitly pointed out in input file page, mostly related to mesh), then reference values are used to non-dimensionalize the parameters. All data during the computational process is non-dimensional.
 
-One thing I want to point out is that the visualization files and restart files contains non-dimensional data while probe files contains dimensional data for convinence.
+Finally, the visualization files, history file (for integral quantities) and restart files contains non-dimensional data while probe files contains dimensional data for convinence.

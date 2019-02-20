@@ -35,7 +35,7 @@ The general format of the parameter in the file is:
 - vis_riemann_solve_type
   - 0 | LDG flux [default]
 
-- turb_model
+- RANS
   - 0 | no RANS turbulence model [default]
   - 1 | S-A model (2D only)
 
@@ -51,7 +51,7 @@ The general format of the parameter in the file is:
   - 9 | Stationary shock (Euler/N-S)
   - 10| Shock tube (Euler/N-S)
 
-- x_shock_ic: non-dimensional x location of the shock for stationary shock and shock tube (chosen according to mesh file)
+- x_shock_ic: x location of the shock for stationary shock and shock tube
 
 - test_case
   - 0 | do not run test case [default]
@@ -85,11 +85,12 @@ The general format of the parameter in the file is:
 
 - restart_flag
   - 0 | Start a new simulation [default]
-  - 1 | Read restart file
+  - 1 | Read ASCII restart file
+  - 2 | Read HDF5 restart file
 
 - restart_iter: Iteration number to restart from
 
-- n_restart_files: number of restart file to read
+- n_restart_files: number of restart file to read(only needed by ASCII restart file)
 
 ### **Mesh options**
 
@@ -124,7 +125,7 @@ The general format of the parameter in the file is:
   - 1 | Werner-Wengle model
   - 2 | Breuer-Rodi 3-layer model
 
-- wall_layer_thickness: pecify the distance from a no-slip surface within which the wall model is applied. Enter any positive real.
+- wall_layer_thickness: pecify the distance from a no-slip surface within which the wall model is applied.
 
 ### **Monitoring, plotting parameters**
 
@@ -147,7 +148,7 @@ The general format of the parameter in the file is:
   - 0 | Don not calculate surface force
   - 1 | calculate surface force
 
-- area_ref: non-dimensional reference area to calculate surface force coefficients
+- area_ref: reference area to calculate surface force coefficients
 
 - monitor_cp_freq Frequency at which the Cp on wall boundaries is output to a file [default INFINITY]
 
@@ -298,10 +299,10 @@ The boundary condition are in the following form
 
 ### **Reference values**
 
-- Mach_free_stream: reference Mach number to define refence velocity $U^*$ [default 1.0]
-- L_free_stream: reference length $L^*$ [default 1.0]
-- T_free_stream: reference temperature $T^*$  [default 300.0]
-- rho_free_stream: reference densith $\rho^*$  [default 1.17723946]
+- Mach_free_stream: reference Mach number to define refence velocity $U_{ref}$ [default 1.0]
+- L_free_stream: reference length $L_{ref}$ [default 1.0]
+- T_free_stream: reference temperature $T_{ref}$  [default 300.0]
+- rho_free_stream: reference densith $\rho_{ref}$  [default 1.17723946]
 
 **NOTE: These values are used to non-dimensionalize the equation for viscous simualtion only before the simualtion start.**
 
@@ -336,14 +337,14 @@ The boundary condition are in the following form
 Parameter for composite vortex patch
 
 - Mv: Max Mach number of the vortex [default 0.5]
-- ra: non-dimensional inner radius for the vortex [default 0.075]
-- rb: non-dimensional outer radius for the vortex [default 0.175]
-- xc: non-dimensional x position of the vortex centroid [default 0.25]
-- yc: non-dimensional y postiton of the vortex centroid [default 0.5]
+- ra: inner radius for the vortex [default 0.075]
+- rb: outer radius for the vortex [default 0.175]
+- xc: x position of the vortex centroid [default 0.25]
+- yc: y postiton of the vortex centroid [default 0.5]
 
 Parameters for uniform patch
 
-- patch_x: uniform patch for non-dimensional coordinate x>patch_x with initial conditions
+- patch_x: uniform patch coordinate x > patch_x with initial conditions
 
 ### **Shock capturing / dealiasing**
 

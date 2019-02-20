@@ -23,4 +23,4 @@ All parameters read from input file are dimensional, then reference values are u
 
 The simulation mesh file is considered dimensionless (don't have a unit) in HiFiLES. As a result, the actual physical  domain can be scaled by using different L_{ref}.
 
-Finally, the visualization files, history file (for integral quantities) and restart files contains only non-dimensional data while probe files contains only dimensional data for convenience.
+Finally, the visualization files, history file (for integral quantities) and restart files contain only non-dimensional data while probe files contain only dimensional data for convenience.

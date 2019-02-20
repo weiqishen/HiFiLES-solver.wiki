@@ -373,6 +373,5 @@ Parameters for uniform patch
 
 ### **Uncategorized / Other**
 
-- const_src [default 0]
 - body_forcing [default 0]
 - perturb_ic  [default 0]

@@ -2,9 +2,9 @@
 
 Source file to define numerical probes is given to the main input file through ```probe_source_file```.
 
-There are 2 types of numerical probes available to the users. The first one is  ```From scripts```, where user write a script file gives parameters that define points, lines, surfaces and/or volumes. The second type allows users to create a surface or volume mesh using commercial meshing software(gambit/PointWise) to define a large number of numerical probes. If the mesh is surface mesh, then the program will also write the surface area and unit surface normal to the probe output files. **Currently only linear elements supported for surface mesh.**
+There are 2 types of numerical probes available to the users. The first one is  ```From scripts```, where user write a script file gives parameters that define points, lines, surfaces and/or volumes. The second type allows users to create a surface or volume mesh using commercial meshing software(gambit/PointWise) to define a large number of numerical probes. If the mesh is surface mesh, then the program will also write the surface area and unit surface normal to the probe output files. Currently, only linear elements supported for surface mesh.
 
-**Note**: The script and mesh of probe input file should all be  consistent with the computational mesh file (non-dimensional) while outputs are all dimensional in SI units.
+**Note: The script and mesh of probe input file should all be  consistent with the computational mesh file (non-dimensional) while outputs are all dimensional in SI units.**
 
 ***For example:*** If in the main input file, the ```L_free_stream``` is set to be 0.025,  then the probe coordinates and areas of surface probe will be scaled by 0.025 and 0.025^2 respectively to get the dimensional length and area.
 

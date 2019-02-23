@@ -38,4 +38,4 @@
 
 - [ ] S-A turbulence model in 3D
 
-- [ ] Parallel restart file/probe file I/O using hdf5
+- [x] Parallel restart file I/O using hdf5

@@ -13,4 +13,4 @@ Before running the code you also need to set the following environment variables
 
 To run HiFiLES through command line
 
-```export PATH=<path_to_HiFiLES_directory>/bin```
+```export PATH=PATH:<path_to_HiFiLES_directory>/bin```

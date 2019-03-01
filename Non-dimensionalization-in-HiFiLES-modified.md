@@ -21,6 +21,6 @@ R_{gas}^* = (R_gas * T_{ref}) / (uvw_{ref} * uvw_{ref});
 
 All parameters read from input file are dimensional, then reference values are used to non-dimensionalize the parameters. All data during the computational process is non-dimensional.
 
-The simulation mesh file is considered dimensionless (don't have a unit) in HiFiLES. As a result, the actual physical  domain can be scaled by using different L_{ref}.
+The simulation mesh file is considered dimensionless (don't have a unit) in HiFiLES. As a result, the actual physical  domain is scaled using L_{ref}.
 
 Finally, the visualization files, history file (for integral quantities) and restart files contain only non-dimensional data while probe files contain only dimensional data for convenience.

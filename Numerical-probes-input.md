@@ -2,9 +2,9 @@
 
 Source file to define numerical probes is specified in the main input file under the option ```probe_source_file```.
 
-There are 2 types of numerical probes supported by HiFiLES. The first one is ```From scripts```, where user can write a scripts providing parameters to define points, lines, surfaces and/or volumes. The second one allows users to create a surface or volume mesh using commercial meshing software(gambit/PointWise) to define numerical probes. 
+There are 2 types of numerical probes supported by HiFiLES. The first one is ```From scripts```, where user can write a scripts providing parameters to define points, lines, surfaces and/or volumes. The second one allows users to create a surface or volume mesh using commercial meshing software(gambit/gmsh) to define numerical probes.
 
-If the probe mesh is a surface mesh or surface scripts are specified and the simulation is 3D, then the program will write the surface area and unit surface normal vector to the probe output files. Currently, only linear elements supported surface mesh probe.
+If the probe mesh is a surface mesh or surface scripts are specified and the simulation is 3D, then the program will write the surface area and unit surface normal vector to the probe output files. Currently, surface mesh only linear elements.
 
 **Note: The script and mesh probe input parameters must be consistent with the coordinates in computational mesh file (which is non-dimensional). Probe outputs are all dimensional in SI units.**
 
@@ -22,7 +22,7 @@ All the available options and parameters of probe inputs are given below:
 - probe
   - 0 | Off [default]
   - 1 | From script
-  - 2 | From Gambit mesh file
+  - 2 | From mesh file
 
 - probe_freq: Frequency (in number of iterations) at which to sample data
 
@@ -30,9 +30,9 @@ All the available options and parameters of probe inputs are given below:
 
 - probe_source_file: the name of script file
 
-### **Gambit mesh file**
+### **mesh file**
 
-- probe_source_file: the name of gambit neutral file
+- probe_source_file: the name of Gambit/gmsh mesh
 
 ### **Script file format**
 

@@ -18,7 +18,7 @@
 
 - [x] Polynomial de-aliasing (enable very high order turbulence simulation)
 
-- [x] Perrson's shock detector with exponential filter for all types of elements
+- [x] Persson's shock detector with exponential filter for all types of elements
 
 - [x] Stabilize SGS models near no-slip wall
 

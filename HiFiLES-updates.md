@@ -39,3 +39,5 @@
 - [ ] S-A turbulence model in 3D
 
 - [x] Parallel restart file I/O using hdf5
+
+- [x] New wall model implementation

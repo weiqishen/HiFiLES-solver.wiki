@@ -5,5 +5,5 @@ The core functionality of solving the Navier-Stokes, Euler in 2D and 3D on unstr
 - body force
 - Polynomial initial condition 
 - RANS-based turbulence models
-- LES filters, similarity SGS model and wall models
+- LES filters and similarity SGS model
 - Roe Riemann solver

@@ -120,12 +120,11 @@ The general format of the parameter in the file is:
   - 3 | Spectral Vanishing Viscosity (SVV): simply filters the solution
   - 4 | Bardina Similarity
 
-- wall_model
+- wall_model ``Use with boundary condition option: use_wm``
+
   - 0 | No wall model
   - 1 | Werner-Wengle model
-  - 2 | Breuer-Rodi 3-layer model
-
-- wall_layer_thickness: pecify the distance from a no-slip surface within which the wall model is applied.
+  - 2 | Breuer-Rodi 3-layer model [**Currently not available**]
 
 ### **Monitoring, plotting parameters**
 
@@ -287,7 +286,6 @@ The general format of the parameter in the file is:
 - fix_vis
   - 0 | fixed viscosity
   - 1 | Sutherland's Law
-    /* ---- Boundary Conditions ---- */
 - prandtl_t: turbulent Prandtl number for turbulent models [default 0.9]
 
 ### **Boundary conditions**
@@ -296,6 +294,7 @@ The boundary condition are in the following form
 
 - bc_[*name of boundary*]_type: type of the boundary in the mesh file with name [*name of boundary*]
 - bc_[*name of boundary*]_[param]: paramter needed by the boundary, can be found in source code
+- bc_[*name of no-slip wall boundary*]_use_wm: turn on wall model for this boundary
 
 ### **Reference values**
 
@@ -351,7 +350,7 @@ Parameters for uniform patch
 - over_int: over-integration de-aliasing mehtod [default 0]
   - 0: off
   - 1: on
-- N_under: under sampling polynomial order (recommend `1/2~2/3*Order`) [default `Order-1`]
+- over_int_order: order of over integration (recommend `1.5~2*Order`)
 
 - shock_cap: shock capturing method [default 0]
   - 0: off

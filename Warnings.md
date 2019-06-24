@@ -1,6 +1,6 @@
-Due to the limitation of my knowledge and time, the GPU version of HiFiLES is no longer maintained. All new features and bug fix are in CPU/MPI version only. GPU version will not work properly.
+Due to the limitation of my knowledge and time, the GPU version of HiFiLES is no longer maintained. GPU version will not work.
 
-The core functionality of solving the Navier-Stokes, Euler in 2D and 3D on unstructured grids (with triangular and quadrilateral elements, or tetrahedral, hexhahedral and prismatic elements) in CPU is mature. Sub-Grid Scale models can be used in all elements with CPU. However there're are still some functionality on certain elements haven't been implemented or checked yet:
+The core functionality of solving the Navier-Stokes, Euler, ad-diff equations on 2D and 3D unstructured grids (with triangular and quadrilateral elements, or tetrahedral, hexhahedral and prismatic elements) using CPU/MPI is validated. Smagorinsky and WALE sub-grid scale model are tested. However there are still some features haven't been implemented/tested yet:
 
 - body force
 - Polynomial initial condition 

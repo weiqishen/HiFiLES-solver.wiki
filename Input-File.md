@@ -124,7 +124,7 @@ The general format of the parameter in the file is:
 
   - 0 | No wall model
   - 1 | Werner-Wengle model
-  - 2 | Breuer-Rodi 3-layer model [**Currently not available**]
+  - 2 | Compressible log law for adiabatic wall
 
 ### **Monitoring, plotting parameters**
 

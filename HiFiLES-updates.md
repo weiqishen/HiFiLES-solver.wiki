@@ -34,7 +34,7 @@
 
 - [ ] test filters for all types of elements
 
-- [ ] Roe flux in 3D
+- [x] RoeM flux in 3D
 
 - [ ] S-A turbulence model in 3D
 

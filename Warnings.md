@@ -6,4 +6,3 @@ The core functionality of solving the Navier-Stokes, Euler, ad-diff equations on
 - Polynomial initial condition 
 - RANS-based turbulence models
 - LES filters and similarity SGS model
-- Roe Riemann solver

@@ -29,7 +29,7 @@ The general format of the parameter in the file is:
 - riemann_solve_type
   - 0 | Rusanov flux
   - 1 | Lax-Fredrich(advection/diffusion equation only)
-  - 2 | Roe flux
+  - 2 | RoeM flux
   - 3 | HLLC flux
 
 - vis_riemann_solve_type

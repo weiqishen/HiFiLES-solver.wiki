@@ -1,5 +1,3 @@
-## Previous HiFiLES updates 2017-2018
-
 - [x] Rewrote viscous and inviscid BC implementation
 
 - [x] Rewrote non-dimensionalization
@@ -29,8 +27,6 @@
 - [x] Fixed integral error calculation for testcases
 
 - [x] Fixed surface force coefficient calculation
-
-## New plan for HiFiLES 2019
 
 - [ ] test filters for all types of elements
 

@@ -296,6 +296,24 @@ The boundary condition are in the following form
 - bc_[*name of boundary*]_[param]: paramter needed by the boundary, can be found in source code
 - bc_[*name of no-slip wall boundary*]_use_wm: turn on wall model for this boundary
 
+Supported boundary condition types are:
+    
+- sub_in_simp: Subsonic inflow simple (free pressure)
+- sub_out_simp: Subsonic outflow simple (fixed pressure)
+- sub_in_char: Subsonic inflow characteristic
+- sub_out_char: Subsonic outflow characteristic
+- sup_in: Supersonic inflow
+- sup_out: Supersonic outflow
+- slip_wall: Slip wall
+- cyclic: Cyclic
+- isotherm_wall: Isothermal, no-slip wall
+- adiabat_wall: Adiabatic, no-slip wall
+- char: Characteristic
+- slip_wall_dual: Dual consistent BC
+- ad_wall: Advection, Advection-Diffusion Boundary Conditions
+
+Parameters required by different types of boundary conditions can be found in the source file: ``src/input.cpp``, function: ``void input::read_boundary_param(void)``
+
 ### **Reference values**
 
 - Mach_free_stream: reference Mach number to define refence velocity $U_{ref}$ [default 1.0]

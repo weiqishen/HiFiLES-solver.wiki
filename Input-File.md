@@ -280,7 +280,7 @@ The general format of the parameter in the file is:
 - gamma: ratio of specific heat [default 1.4]
 - prandtl: prandtl number [default 0.72]
 - S_gas: "S" from Sutherland's Law for viscosity [default 120.]
-- T_gas: emperature of the gas for Sutherland's Law in Kelvin [default 291.15]
+- T_gas: temperature of the gas for Sutherland's Law in Kelvin [default 291.15]
 - R_gas: Ideal gas constant [default 286.9]
 - mu_gas: Dynamic viscosity (kg/m-s) [default 1.827E-05]
 - fix_vis

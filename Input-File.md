@@ -106,7 +106,7 @@ The general format of the parameter in the file is:
   - 0 | off [default]
   - 1 | on
 
-- filter_type
+- filter_type(only needed when using SGS_model 234)
   - 0 | Vasilyev high-order commuting filter
   - 1 | Discrete Gaussian
   - 2 | Modal Vandermonde
